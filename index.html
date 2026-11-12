@@ -208,7 +208,7 @@ const TPLAP1=`Further to your application for employment and the subsequent inte
 
 2.\tA detailed job description outlining your responsibilities and reporting relationships will be provided in due course. Your regular working hours will be from 9:30 AM to 6:30 PM, with a 30-minute flexible check-in window until 10:00 AM. However, working hours may vary depending on job requirements or department needs.
 
-3.\tYour initial Working area will be at **HQ** but depending on business needs, you may be transferred anywhere in Bangladesh. You may also be transferred from one job to another, with due consideration to your capabilities.
+3.\tYour initial Working area will be at **{{Work Place}}** but depending on business needs, you may be transferred anywhere in Bangladesh. You may also be transferred from one job to another, with due consideration to your capabilities.
 
 4.\tSalary and Benefits; the following are the salary and benefits.
 
@@ -217,7 +217,7 @@ const TPLAP1=`Further to your application for employment and the subsequent inte
 | House Rent Allowance | : BDT {{House Rent:money}} |
 | Conveyance Allowance | : BDT {{Conveyance Allowance:money}} |
 | Medical Allowance | : BDT {{Medical Allowance:money}} |
-| Festival Bonus | : Equivalent to two basic salaries annually, payable on two major festivals after successful completion of probation period. Will be pro-rated for the periods depending on joining and separation. |
+| Festival Bonus | : Equivalent to two basic salaries annually, payable on two major festivals after successfully completion of probation period. Will be pro-rated for the periods depending on joining and separation. |
 | Performance Bonus | : You will be eligible for Performance Bonus as per Company Policy. |
 | Leave | : You will be entitled 14 days of sick and 10 days of casual leave annually as per company policy. |
 | Other benefits | : As applicable depending on the position and company policy. |
@@ -226,10 +226,10 @@ const TPLAP1=`Further to your application for employment and the subsequent inte
 
 6.\tYou will place your full capabilities at the service of the Company and will carry out all duties sincerely and conscientiously according to the directives issued from time to time by the Management or your supervisors.
 
-7.\tYou shall serve a probationary period **of six (6) months** starting from the date of joining. Your confirmation will depend on your work, conduct and performance. During the probation period the employment may be terminated by you or by the Company with 30 (thirty) calendar days' notice or payment of basic salary in lieu of said notice period. Your resignation notice period will be **60 days** after confirmed your employment.
+7.\tYou shall serve a probationary period **of six (6) months** starting from the date of joining. Your confirmation will depend on your work, conduct and performance. During the probation period the employment may be terminated by you or by the Company with 30 (thirty) calendar days' notice or payment of basic salary in lieu of said notice period. Your resignation notice period will be **30 days** after confirmed your employment.
 
 8.\t(a) After successful completion of the probation period (depending on your performance) you will be confirmed in writing. After confirmation, company may terminate your services at any time without assigning any reasons whatsoever.
-(b) In case of your resignation from the service of the company, you will have to give 60 days prior notice or pro-rated basic salary will be deducted in lieu thereof.
+(b) In case of your resignation from the service of the company, you will have to give 30 days prior notice or pro-rated basic salary will be deducted in lieu thereof.
 
 9.\tThe company shall have the right to suspend you from service, with or without pay, either as a disciplinary measure or pending disciplinary proceedings.`;
 const TPLAP2=`10.\tYou will be retired from the services at the age of 60 (sixty) years. To determine the age, the date of birth recorded with the company will be considered as final record.
@@ -271,7 +271,7 @@ let PR={};const art=v=>{const w=(String(v).match(/^[A-Za-z]+/)||[''])[0];const a
 const SHEET_EXPORT=atob('aHR0cHM6Ly9kb2NzLmdvb2dsZS5jb20vc3ByZWFkc2hlZXRzL2QvMUJfRHloOE5kcEFMQTFlcjlxY3Ntbl9wcDJhRy1jNnRMazJXaWtJZG5fM3MvZXhwb3J0P2Zvcm1hdD1jc3YmZ2lkPTA=');
 const SHEET=atob('aHR0cHM6Ly9kb2NzLmdvb2dsZS5jb20vc3ByZWFkc2hlZXRzL2QvMUJfRHloOE5kcEFMQTFlcjlxY3Ntbl9wcDJhRy1jNnRMazJXaWtJZG5fM3MvZ3Zpei90cT90cXg9b3V0OmNzdg==');
 const SHEETJ=SHEET.replace('out:csv','out:json&headers=1');let lastOK=0,busy=false;
-const WANT=['Staff Id No','Name','Date of Joining','Designation','Department','Salary 2026','Basic','House Rent','Conveyance Allowance','Medical Allowance','Gender','Employement Status','Employee Status','Last Working Day','Resignation Notification Date','Permanent Address','Personal Number','Supervisor ID','Supervisor Name','Due Date Of Confirmation'];
+const WANT=['Staff Id No','Name','Date of Joining','Designation','Department','Salary 2026','Basic','House Rent','Conveyance Allowance','Medical Allowance','Gender','Employement Status','Employee Status','Last Working Day','Resignation Notification Date','Permanent Address','Personal Number','Supervisor ID','Supervisor Name','Due Date Of Confirmation','Work Place'];
 const nz=s=>String(s).replace(/[\s\u00a0\u200b\ufeff]+/g,' ').trim().toLowerCase();
 const slim=rows=>{if(!rows.length)return[];const ks=Object.keys(rows[0]),map={};
 WANT.forEach(w=>{const k=ks.find(x=>nz(x)==nz(w))||(w=='Salary 2026'?ks.find(x=>/^(gross )?salary( \d{4})?$/.test(nz(x))):null);if(k!=null)map[w]=k});
@@ -399,6 +399,7 @@ function toHTML(t){return t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n\s*\n
 if(LT.apn){
 const nm=gv2(/^name$/i),addr=gv2(/permanent address/i),mob=gv2(/personal number/i);
 const apnMiss=[];[['Name',nm],['Permanent Address',addr],['Personal Number',mob]].forEach(([l,v])=>{if(!v)apnMiss.push(l)});
+{let wp=gv2(/^work place$/i);if(!wp||/^(n\/?a|-|#n\/a)$/i.test(wp))wp='HQ';PR['Work Place']=esc(wp)}
 const p1=toHTML(fill(esc($('tplap1').value),miss));
 const p2=toHTML(fill(esc($('tplap2').value),miss));
 const allMiss=[...new Set([...miss,...apnMiss])].filter(x=>!['Effective Date','Last Working Day','Employee Status'].includes(x));
