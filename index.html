@@ -33,14 +33,22 @@ h3{text-align:center;text-decoration:underline;margin:0 0 12mm;font-size:11pt}
 .exp .meta{margin-bottom:12mm}.exp h3{margin-bottom:12mm}.exp p{line-height:2;margin-bottom:9mm}
 .rel p{line-height:2}.rel .meta{margin-bottom:12mm}.rl-info{margin:0 0 8mm}.rl-info div{display:flex;margin-bottom:1.2mm}.rl-info span:first-child,.rl-subj>*:first-child{width:34mm;flex:none}.rl-subj{margin-bottom:9mm;display:flex}.rl-u{text-decoration:underline}.rl-dear{margin-bottom:9mm}.ra p{line-height:1.7;margin-bottom:6mm}
 .ce h3{text-decoration:none;font-size:15pt;margin-bottom:14mm}.ce p{line-height:1.7;margin-bottom:6mm}
-.apn-item{padding-left:6mm;text-indent:-6mm;margin-bottom:2.6mm;text-align:justify}
-.apn-rcpt{margin-bottom:4mm}.apn-rcpt div{margin-bottom:.8mm}
-.apn{top:30mm!important;font-size:8.7pt!important;line-height:1.3;font-family:Calibri,Carlito,'Nirmala UI','Noto Sans Bengali',Arial,sans-serif}
+.apn{--s:.9668;letter-spacing:-.002em;top:31.75mm!important;left:19.05mm!important;right:19.05mm!important;font:calc(9pt*var(--s))/1.149 "Times New Roman","Liberation Serif",Tinos,Times,serif!important}
+.apn .b{font-weight:700}.apn .bl{height:1.149em}
+.apn p{margin:0 0 1.149em;text-align:justify}.apn p.tight{margin-bottom:0}
+.apn .ttl{font-weight:700;text-decoration:underline;margin-left:calc(76.2mm*var(--s))}
+.apn .apn-item{padding-left:calc(7.94mm*var(--s));text-indent:calc(-6.35mm*var(--s))}.apn .apn-item .n{display:inline-block;width:calc(6.35mm*var(--s));text-indent:0}
+.apn .apn-sub{padding-left:calc(7.94mm*var(--s))}
+.apn .lh2{line-height:calc(13.5pt*var(--s))}.apn p:not(.apn-item):not(.apn-sub){word-spacing:-.04em}.apn .gap2{margin-bottom:calc(13.5pt*var(--s))}.apn .li{line-height:1.321}
+.apn table{border:none;border-collapse:collapse;table-layout:fixed;margin:0 0 1.149em calc(12.7mm*var(--s));width:calc(100% - 12.7mm*var(--s))}
+.apn table+table{margin-left:calc(6.35mm*var(--s));width:calc(100% - 6.35mm*var(--s))}
+.apn td{border:none;padding:0;vertical-align:top;text-align:left;line-height:1.149}
+.apn td:first-child{width:calc(38.1mm*var(--s));white-space:nowrap}.apn table+table td:first-child{width:calc(31.75mm*var(--s))}
+.apn td+td{text-align:left;padding-left:calc(1.6mm*var(--s));text-indent:calc(-1.6mm*var(--s))}
+.apn td:empty{height:1.149em}
+.apn .stamp{width:38mm;border-bottom:none;margin-bottom:0}
+.apn .pgno{position:absolute;top:242.95mm;right:0;font:calc(11pt*var(--s))/1.22 Calibri,Carlito,Arial,sans-serif;white-space:nowrap}
 
-.apn p{margin:0 0 3mm}
-.apn table{border:none;margin:1mm 0 3mm 6mm;width:160mm;table-layout:fixed}.apn td{border:none;padding:.4mm 2mm .4mm 0;vertical-align:top;text-align:left}.apn td:first-child{width:42mm;white-space:nowrap}.apn td+td{text-align:left}
-.apn h3{text-decoration:underline;font-size:10.5pt;margin:4mm 0 4mm}
-.apn-accept{margin-top:7mm}
 .page.brk{page-break-after:always;break-after:page}
 @media screen{#page2{margin-top:8mm}}
 .noc{top:30mm!important;font-size:9.1pt!important;line-height:1.25}
@@ -213,10 +221,12 @@ const TPLAP1=`Further to your application for employment and the subsequent inte
 4.\tSalary and Benefits; the following are the salary and benefits.
 
 | Gross monthly salary | : BDT {{Salary 2026:money}} |
+| | |
 | Basic Salary | : BDT {{Basic:money}} |
 | House Rent Allowance | : BDT {{House Rent:money}} |
 | Conveyance Allowance | : BDT {{Conveyance Allowance:money}} |
 | Medical Allowance | : BDT {{Medical Allowance:money}} |
+
 | Festival Bonus | : Equivalent to two basic salaries annually, payable on two major festivals after successfully completion of probation period. Will be pro-rated for the periods depending on joining and separation. |
 | Performance Bonus | : You will be eligible for Performance Bonus as per Company Policy. |
 | Leave | : You will be entitled 14 days of sick and 10 days of casual leave annually as per company policy. |
@@ -229,6 +239,7 @@ const TPLAP1=`Further to your application for employment and the subsequent inte
 7.\tYou shall serve a probationary period **of six (6) months** starting from the date of joining. Your confirmation will depend on your work, conduct and performance. During the probation period the employment may be terminated by you or by the Company with 30 (thirty) calendar days' notice or payment of basic salary in lieu of said notice period. Your resignation notice period will be **30 days** after confirmed your employment.
 
 8.\t(a) After successful completion of the probation period (depending on your performance) you will be confirmed in writing. After confirmation, company may terminate your services at any time without assigning any reasons whatsoever.
+
 (b) In case of your resignation from the service of the company, you will have to give 30 days prior notice or pro-rated basic salary will be deducted in lieu thereof.
 
 9.\tThe company shall have the right to suspend you from service, with or without pay, either as a disciplinary measure or pending disciplinary proceedings.`;
@@ -395,7 +406,17 @@ $('out').innerHTML=`<h4>No Objection Certificate Form</h4>
 <table class="rcv"><tr><td rowspan="5">Received By</td><td>Declaration</td><td class="decl">I understand that the NOC issued is solely for the purpose mentioned above, and any misuse or misrepresentation of the document may lead to disciplinary action.</td></tr>
 <tr><td>Name</td><td></td></tr><tr><td>Designation</td><td></td></tr><tr><td>Signature</td><td></td></tr><tr><td>Date</td><td></td></tr></table>`;
 return}
-function toHTML(t){return t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n\s*\n/).map(p=>/^\|/.test(p.trim())?'<table>'+p.trim().split('\n').map(l=>{l=l.trim();const h=l.startsWith('|=');return'<tr>'+l.replace(/^\|=?|\|$/g,'').split('|').map(c=>h?'<th>'+c.trim()+'</th>':'<td>'+c.trim()+'</td>').join('')+'</tr>'}).join('')+'</table>':(/^[\d০-৯]+\.\s/.test(p.trim())?'<p class="apn-item">':'<p>')+p.replace(/\n/g,'<br>')+'</p>').join('')}
+function toHTML(t){const blocks=t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n\s*\n/).filter(b=>b.trim());const L2=[3,6,11,12,13,14,16,17],G2=[11,12,14];
+return blocks.map((p,i)=>{const tp=p.trim();
+if(/^\|/.test(tp))return '<table>'+tp.split('\n').map(l=>{l=l.trim();const h=l.startsWith('|=');return'<tr>'+l.replace(/^\|=?|\|$/g,'').split('|').map(c=>h?'<th>'+c.trim()+'</th>':'<td>'+c.trim()+'</td>').join('')+'</tr>'}).join('')+'</table>';
+const nextTable=i+1<blocks.length&&/^\|/.test(blocks[i+1].trim());const cls=[];let inner=p.replace(/\n/g,'<br>');
+const m=tp.match(/^([\d০-৯]+)\.\s+/);
+if(m){cls.push('apn-item');const n=+m[1];if(L2.includes(n))cls.push('lh2');if(G2.includes(n))cls.push('gap2');inner=inner.replace(/^\s*([\d০-৯]+)\.\s+/,'<span class="n">$1.</span>')}
+else if(/^\([a-z]\)\s/.test(tp))cls.push('apn-sub');
+else if(tp==='<b>Terms and Conditions</b>')cls.push('tight');
+else if(/^Further to your application/.test(tp))cls.push('li');
+if(nextTable)cls.push('tight');
+return '<p'+(cls.length?' class="'+cls.join(' ')+'"':'')+'>'+inner+'</p>'}).join('')}
 if(LT.apn){
 const nm=gv2(/^name$/i),addr=gv2(/permanent address/i),mob=gv2(/personal number/i);
 const apnMiss=[];[['Name',nm],['Permanent Address',addr],['Personal Number',mob]].forEach(([l,v])=>{if(!v)apnMiss.push(l)});
@@ -406,19 +427,9 @@ const allMiss=[...new Set([...miss,...apnMiss])].filter(x=>!['Effective Date','L
 if(allMiss.length)$('warn').textContent='Data-te nai ba khali: '+allMiss.join(', ');
 $('page').classList.add('brk');$('page2').style.display='block';
 $('out').className='body apn';$('out2').className='body apn';
-$('out').innerHTML=`<div style="font-weight:700">PRIVATE AND CONFIDENTIAL</div>
-<div style="margin:4mm 0">${today()}</div>
-<div class="apn-rcpt"><div><b>${esc(nm)}</b></div><div>${esc(addr)}</div><div>Mobile: ${esc(mob)}</div></div>
-<h3>Appointment Letter</h3>
-<p>Dear Mr. <b>${esc(nm)}</b>,</p>
-${p1}
-<div style="text-align:right;font-size:8.5pt;margin-top:4mm">Page 1 of 2</div>`;
-$('out2').innerHTML=`${p2}
-<div class="sig">${LT.sig?LT.sig:(LT.pre?LT.pre+' WeGro Technologies Limited,':'')}<div class="stamp">${$('sg').checked?`<img class="s" src="${IMG.sig}"><img class="z" src="${IMG.seal}">`:''}</div><b>Md. Moniruzzaman</b><br>${LT.jt}${LT.co?'<br>WeGro Technologies Limited':''}</div>
-<div class="apn-accept"><b>ACCEPTANCE</b></div>
-<p>I, <b>${esc(nm)}</b> read the letter and terms and conditions which I understood and accept the employment with WeGro Technologies Limited.</p>
-<div style="display:flex;justify-content:space-between;margin-top:10mm"><span>Signature ……………………………………….</span><span>Date …………………………………………...</span></div>
-<div style="text-align:right;font-size:8.5pt;margin-top:6mm">Page 2 of 2</div>`;
+const pgno=n=>`<div class="pgno">Page <b>${n}</b> of <b>2</b></div>`;
+$('out').innerHTML=`<div class="b">PRIVATE AND CONFIDENTIAL</div><div class="bl"></div><div class="b">${today()}</div><div class="bl"></div><div class="b">${esc(nm)}</div><div>${esc(addr)}</div><div>Mobile: ${esc(mob)}</div><div class="ttl">Appointment Letter</div><div class="bl"></div><p>Dear Mr. <b>${esc(nm)}</b>,</p>${p1}${pgno(1)}`;
+$('out2').innerHTML=`${p2}<div>For WeGro Technologies Limited,</div><div class="stamp" style="height:${$('sg').checked?'24mm':'3.447em'}">${$('sg').checked?`<img class="s" src="${IMG.sig}"><img class="z" src="${IMG.seal}">`:''}</div><div>…………………………..</div><div class="b">Md. Moniruzzaman</div><div>${LT.jt}</div><div>WeGro Technologies Limited</div><div class="bl"></div><div class="bl"></div><div class="b">ACCEPTANCE</div><div style="height:3.45pt"></div><p>I, <b>${esc(nm)}</b> read the letter and terms and conditions which I understood and accept the employment with WeGro Technologies Limited.</p><div style="display:flex;justify-content:space-between"><span>Signature ……………………………………….</span><span>Date …………………………………………...</span></div>${pgno(2)}`;
 return}
 const body=toHTML(fill(esc($(LT.tk(act)).value),miss));
 
